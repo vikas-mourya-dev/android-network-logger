@@ -26,4 +26,36 @@
     <color name="nl_status_default">#757575</color>
 
     <color name="nl_delete_action">#E53935</color>
+    <!-- JSON tree viewer -->
+    <color name="nl_json_key">#8E24AA</color>
+    <color name="nl_json_string">#2E7D32</color>
+    <color name="nl_json_number">#1565C0</color>
+    <color name="nl_json_boolean">#E65100</color>
+    <color name="nl_json_null">#757575</color>
+    <color name="nl_json_meta">#9AA0AC</color>
+    <color name="nl_search_highlight">#FFE082</color>
+    <color name="nl_search_current_row">#E8EAF6</color>
+    <color name="nl_truncated_banner_bg">#FFF8E1</color>
+    <color name="nl_truncated_banner_text">#7A5D00</color>
+    <color name="nl_truncated_banner_stroke">#FFE08A</color>
+    <color name="nl_primary_container">#E8EAF6</color>
+    <color name="nl_on_primary_container">#1A237E</color>
+    <color name="nl_ripple">#333949AB</color>
+    <color name="nl_indent_guide">#E4E7EF</color>
+    <color name="nl_match_pulse">#FFD54F</color>
+    <color name="nl_no_match">#C62828</color>
+
+    <!-- JSON type badges: background / glyph -->
+    <color name="nl_badge_object_bg">#EDE7F6</color>
+    <color name="nl_badge_object_fg">#5E35B1</color>
+    <color name="nl_badge_array_bg">#E0F2F1</color>
+    <color name="nl_badge_array_fg">#00796B</color>
+    <color name="nl_badge_string_bg">#E8F5E9</color>
+    <color name="nl_badge_string_fg">#2E7D32</color>
+    <color name="nl_badge_number_bg">#E3F2FD</color>
+    <color name="nl_badge_number_fg">#1565C0</color>
+    <color name="nl_badge_boolean_bg">#FFF3E0</color>
+    <color name="nl_badge_boolean_fg">#E65100</color>
+    <color name="nl_badge_null_bg">#ECEFF1</color>
+    <color name="nl_badge_null_fg">#607D8B</color>
 </resources>

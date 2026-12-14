@@ -5,8 +5,11 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -14,6 +17,12 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
+import androidx.core.widget.ImageViewCompat;
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
+import androidx.transition.AutoTransition;
+import androidx.transition.TransitionManager;
+
+import com.google.android.material.button.MaterialButton;
 
 import com.vbm.logger.NetworkLogger;
 import com.vbm.logger.R;
@@ -39,8 +48,12 @@ public class NetworkLogDetailActivity extends AppCompatActivity {
 
     private TextView requestBodyView;
     private TextView responseBodyView;
-    private TextView requestFormatButton;
-    private TextView responseFormatButton;
+    private MaterialButton requestFormatButton;
+    private MaterialButton responseFormatButton;
+    private MaterialButton requestTreeButton;
+    private MaterialButton responseTreeButton;
+    private ViewGroup contentLayout;
+    private long logId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,14 +68,17 @@ public class NetworkLogDetailActivity extends AppCompatActivity {
         }
         toolbar.setNavigationOnClickListener(v -> finish());
 
+        contentLayout = findViewById(R.id.layout_detail_content);
         setupHeadersToggle();
 
         requestBodyView = findViewById(R.id.text_request_body);
         responseBodyView = findViewById(R.id.text_response_body);
         requestFormatButton = findViewById(R.id.button_request_format);
         responseFormatButton = findViewById(R.id.button_response_format);
+        requestTreeButton = findViewById(R.id.button_request_tree);
+        responseTreeButton = findViewById(R.id.button_response_tree);
 
-        long logId = getIntent().getLongExtra(EXTRA_LOG_ID, -1);
+        logId = getIntent().getLongExtra(EXTRA_LOG_ID, -1);
         NetworkLogger.getInstance().getLogById(logId, this::onLogLoaded);
     }
 
@@ -73,9 +89,11 @@ public class NetworkLogDetailActivity extends AppCompatActivity {
 
         toggleRow.setOnClickListener(v -> {
             boolean expanding = content.getVisibility() != View.VISIBLE;
+            // Slides the cards below instead of jumping them.
+            TransitionManager.beginDelayedTransition(contentLayout, new AutoTransition().setDuration(220));
             content.setVisibility(expanding ? View.VISIBLE : View.GONE);
-            chevron.setRotation(0f);
-            chevron.animate().rotation(expanding ? 180f : 0f).setDuration(150).start();
+            chevron.animate().rotation(expanding ? 180f : 0f).setDuration(220)
+                    .setInterpolator(new FastOutSlowInInterpolator()).start();
         });
     }
 
@@ -91,13 +109,15 @@ public class NetworkLogDetailActivity extends AppCompatActivity {
 
         requestBodyRaw = entity.getRequestBody();
         responseBodyRaw = entity.getResponseBody();
-        setupBodySection(requestBodyRaw, requestBodyView, requestFormatButton, true);
-        setupBodySection(responseBodyRaw, responseBodyView, responseFormatButton, false);
+        setupBodySection(requestBodyRaw, requestBodyView, requestFormatButton, requestTreeButton, true);
+        setupBodySection(responseBodyRaw, responseBodyView, responseFormatButton, responseTreeButton, false);
 
-        findViewById(R.id.button_copy_request).setOnClickListener(
-                v -> copyToClipboard("Request body", requestBodyView.getText().toString()));
-        findViewById(R.id.button_copy_response).setOnClickListener(
-                v -> copyToClipboard("Response body", responseBodyView.getText().toString()));
+        ImageButton copyRequest = findViewById(R.id.button_copy_request);
+        ImageButton copyResponse = findViewById(R.id.button_copy_response);
+        copyRequest.setOnClickListener(
+                v -> copyToClipboard(copyRequest, "Request body", requestBodyView.getText().toString()));
+        copyResponse.setOnClickListener(
+                v -> copyToClipboard(copyResponse, "Response body", responseBodyView.getText().toString()));
     }
 
     private void bindOverview(NetworkLogEntity entity) {
@@ -133,13 +153,17 @@ public class NetworkLogDetailActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.text_response_headers)).setText(safe(entity.getResponseHeaders()));
     }
 
-    private void setupBodySection(String raw, TextView bodyView, TextView formatButton, boolean isRequest) {
+    private void setupBodySection(String raw, TextView bodyView, MaterialButton formatButton,
+                                  MaterialButton treeButton, boolean isRequest) {
         if (!JsonFormatter.isJson(raw)) {
             formatButton.setVisibility(View.GONE);
+            treeButton.setVisibility(View.GONE);
             bodyView.setText(safe(raw));
             return;
         }
 
+        treeButton.setVisibility(View.VISIBLE);
+        treeButton.setOnClickListener(v -> startActivity(JsonTreeActivity.newIntent(this, logId, isRequest)));
         formatButton.setVisibility(View.VISIBLE);
         renderBody(raw, bodyView, formatButton, isRequest);
         formatButton.setOnClickListener(v -> {
@@ -148,20 +172,45 @@ public class NetworkLogDetailActivity extends AppCompatActivity {
             } else {
                 responseBeautified = !responseBeautified;
             }
-            renderBody(raw, bodyView, formatButton, isRequest);
+            // Fade the old text out, swap, fade back in while the card resizes smoothly.
+            bodyView.animate().alpha(0f).setDuration(110).withEndAction(() -> {
+                TransitionManager.beginDelayedTransition(contentLayout, new AutoTransition().setDuration(220));
+                renderBody(raw, bodyView, formatButton, isRequest);
+                bodyView.animate().alpha(1f).setDuration(180).start();
+            }).start();
         });
     }
 
-    private void renderBody(String raw, TextView bodyView, TextView formatButton, boolean isRequest) {
+    private void renderBody(String raw, TextView bodyView, MaterialButton formatButton, boolean isRequest) {
         boolean beautified = isRequest ? requestBeautified : responseBeautified;
         bodyView.setText(beautified ? JsonFormatter.beautify(raw) : JsonFormatter.minify(raw));
+        // The button offers the other format.
         formatButton.setText(beautified ? "Minify" : "Beautify");
+        formatButton.setIconResource(beautified ? R.drawable.ic_compress_24 : R.drawable.ic_format_align_left_24);
     }
 
-    private void copyToClipboard(String label, String text) {
+    /** Copies, then briefly turns the copy icon into a check mark as confirmation. */
+    private void copyToClipboard(ImageButton button, String label, String text) {
         ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         clipboard.setPrimaryClip(ClipData.newPlainText(label, text));
-        Toast.makeText(this, "Copied to clipboard", Toast.LENGTH_SHORT).show();
+        // Android 13+ shows its own clipboard preview; the check-mark icon below is our confirmation.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            Toast.makeText(this, label + " copied", Toast.LENGTH_SHORT).show();
+        }
+
+        button.animate().cancel();
+        button.animate().scaleX(0.6f).scaleY(0.6f).setDuration(90).withEndAction(() -> {
+            button.setImageResource(R.drawable.ic_check_24);
+            ImageViewCompat.setImageTintList(button, ColorStateList.valueOf(ContextCompat.getColor(this, R.color.nl_status_2xx)));
+            button.animate().scaleX(1f).scaleY(1f).setDuration(160).start();
+        }).start();
+        button.postDelayed(() -> {
+            if (isDestroyed()) {
+                return;
+            }
+            button.setImageResource(R.drawable.ic_content_copy_24);
+            ImageViewCompat.setImageTintList(button, ColorStateList.valueOf(ContextCompat.getColor(this, R.color.nl_text_secondary)));
+        }, 1500);
     }
 
     private void setBadgeColor(TextView badge, int colorRes) {

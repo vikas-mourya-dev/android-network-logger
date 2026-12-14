@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Actions for one JSON node: opened by tapping a value or long-pressing any row. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="12dp">
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_sheet_handle" />
+
+    <TextView
+        android:id="@+id/text_sheet_path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="14dp"
+        android:ellipsize="middle"
+        android:fontFamily="monospace"
+        android:singleLine="true"
+        android:textColor="@color/nl_primary"
+        android:textSize="12sp"
+        tools:text="$.data[1].address.city" />
+
+    <TextView
+        android:id="@+id/text_sheet_preview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_preview"
+        android:ellipsize="end"
+        android:fontFamily="monospace"
+        android:maxLines="6"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp"
+        android:textColor="@color/nl_text_primary"
+        android:textIsSelectable="true"
+        android:textSize="13sp"
+        tools:text="&quot;Springfield&quot;" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:background="@color/nl_divider" />
+
+    <TextView
+        android:id="@+id/action_copy_value"
+        style="@style/NetworkLogger.SheetAction"
+        android:text="Copy value"
+        app:drawableStartCompat="@drawable/ic_content_copy_24" />
+
+    <TextView
+        android:id="@+id/action_copy_key"
+        style="@style/NetworkLogger.SheetAction"
+        android:text="Copy key"
+        app:drawableStartCompat="@drawable/ic_key_24" />
+
+    <TextView
+        android:id="@+id/action_copy_path"
+        style="@style/NetworkLogger.SheetAction"
+        android:text="Copy JSON path"
+        app:drawableStartCompat="@drawable/ic_link_24" />
+
+    <TextView
+        android:id="@+id/action_expand_branch"
+        style="@style/NetworkLogger.SheetAction"
+        android:text="Expand this branch"
+        app:drawableStartCompat="@drawable/ic_unfold_more_24" />
+
+    <TextView
+        android:id="@+id/action_collapse_branch"
+        style="@style/NetworkLogger.SheetAction"
+        android:text="Collapse this branch"
+        app:drawableStartCompat="@drawable/ic_unfold_less_24" />
+</LinearLayout>

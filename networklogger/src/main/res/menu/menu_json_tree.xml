@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_expand_all"
+        android:icon="@drawable/ic_unfold_more_24"
+        android:title="Expand all"
+        app:iconTint="@android:color/white"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_collapse_all"
+        android:icon="@drawable/ic_unfold_less_24"
+        android:title="Collapse all"
+        app:iconTint="@android:color/white"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_copy_all"
+        android:icon="@drawable/ic_content_copy_24"
+        android:title="Copy JSON"
+        app:iconTint="@android:color/white"
+        app:showAsAction="always" />
+</menu>

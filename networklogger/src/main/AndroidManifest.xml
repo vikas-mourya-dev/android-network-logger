@@ -12,6 +12,15 @@
             android:exported="false"
             android:label="Log Detail"
             android:theme="@style/Theme.NetworkLogger" />
+
+        <!-- configChanges: keeps the tree's expand/collapse and search state across rotation. -->
+        <activity
+            android:name=".ui.JsonTreeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"
+            android:label="JSON Tree"
+            android:theme="@style/Theme.NetworkLogger"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
     </application>
 
 </manifest>
