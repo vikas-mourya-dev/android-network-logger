@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import com.vbm.logger.config.LoggerConfig;
 import com.vbm.logger.data.entity.NetworkLogEntity;
 import com.vbm.logger.data.repository.NetworkLogRepository;
+import com.vbm.logger.util.BodyTruncation;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -187,11 +188,7 @@ public class NetworkLogInterceptor implements okhttp3.Interceptor {
     }
 
     private String truncate(String body, LoggerConfig config) {
-        int max = config.getLogBodyMaxLength();
-        if (max <= 0 || body.length() <= max) {
-            return body;
-        }
-        return body.substring(0, max) + "... [truncated, " + body.length() + " chars total]";
+        return BodyTruncation.truncate(body, config.getLogBodyMaxLength());
     }
 
     private String humanReadableBytes(long bytes) {

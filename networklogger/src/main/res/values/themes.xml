@@ -16,4 +16,74 @@
         <item name="cardElevation">1dp</item>
         <item name="cardBackgroundColor">@color/nl_surface</item>
     </style>
+    <!-- Compact icon + label action ("Tree", "Minify") in a body card header. -->
+    <style name="NetworkLogger.BodyActionButton" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="iconSize">16dp</item>
+        <item name="iconPadding">4dp</item>
+        <item name="iconTint">@color/nl_primary</item>
+        <item name="android:textColor">@color/nl_primary</item>
+        <item name="rippleColor">@color/nl_ripple</item>
+        <item name="cornerRadius">100dp</item>
+    </style>
+
+    <!-- All / Keys / Values search scope chip in the JSON tree viewer. -->
+    <style name="NetworkLogger.ScopeChip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="chipMinHeight">32dp</item>
+        <item name="chipIconSize">16dp</item>
+        <item name="chipIconVisible">true</item>
+        <item name="chipIconTint">@color/nl_scope_chip_content</item>
+        <item name="android:textColor">@color/nl_scope_chip_content</item>
+        <item name="chipBackgroundColor">@color/nl_scope_chip_background</item>
+        <item name="chipStrokeColor">@color/nl_divider</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="rippleColor">@color/nl_ripple</item>
+    </style>
+
+    <!-- One tappable row (icon + label) in the JSON node actions bottom sheet. -->
+    <style name="NetworkLogger.SheetAction" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">20dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:drawablePadding">18dp</item>
+        <item name="drawableTint">@color/nl_text_secondary</item>
+        <item name="android:textColor">@color/nl_text_primary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="NetworkLogger.BottomSheet" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/NetworkLogger.BottomSheet.Modal</item>
+    </style>
+
+    <style name="NetworkLogger.BottomSheet.Modal" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/NetworkLogger.BottomSheet.Shape</item>
+        <item name="backgroundTint">@color/nl_surface</item>
+    </style>
+
+    <style name="NetworkLogger.BottomSheet.Shape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">20dp</item>
+        <item name="cornerSizeTopRight">20dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
 </resources>

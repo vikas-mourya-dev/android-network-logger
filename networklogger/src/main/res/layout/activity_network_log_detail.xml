@@ -7,7 +7,7 @@
     android:background="@color/nl_background"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
@@ -21,6 +21,7 @@
         android:layout_height="match_parent">
 
         <LinearLayout
+            android:id="@+id/layout_detail_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -229,17 +230,21 @@
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
-                        <TextView
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/button_request_tree"
+                            style="@style/NetworkLogger.BodyActionButton"
+                            android:contentDescription="Open request JSON as a tree"
+                            android:text="Tree"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_account_tree_24" />
+
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/button_request_format"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="?attr/selectableItemBackground"
-                            android:padding="6dp"
+                            style="@style/NetworkLogger.BodyActionButton"
+                            android:layout_marginStart="2dp"
                             android:text="Minify"
-                            android:textColor="@color/nl_primary"
-                            android:textSize="12sp"
-                            android:textStyle="bold"
-                            android:visibility="gone" />
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_compress_24" />
 
                         <ImageButton
                             android:id="@+id/button_copy_request"
@@ -257,7 +262,10 @@
                         android:id="@+id/text_request_body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_preview"
+                        android:lineSpacingExtra="2dp"
+                        android:padding="12dp"
                         android:fontFamily="monospace"
                         android:textColor="@color/nl_text_primary"
                         android:textIsSelectable="true"
@@ -292,17 +300,21 @@
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
-                        <TextView
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/button_response_tree"
+                            style="@style/NetworkLogger.BodyActionButton"
+                            android:contentDescription="Open response JSON as a tree"
+                            android:text="Tree"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_account_tree_24" />
+
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/button_response_format"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="?attr/selectableItemBackground"
-                            android:padding="6dp"
+                            style="@style/NetworkLogger.BodyActionButton"
+                            android:layout_marginStart="2dp"
                             android:text="Minify"
-                            android:textColor="@color/nl_primary"
-                            android:textSize="12sp"
-                            android:textStyle="bold"
-                            android:visibility="gone" />
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_compress_24" />
 
                         <ImageButton
                             android:id="@+id/button_copy_response"
@@ -320,7 +332,10 @@
                         android:id="@+id/text_response_body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_preview"
+                        android:lineSpacingExtra="2dp"
+                        android:padding="12dp"
                         android:fontFamily="monospace"
                         android:textColor="@color/nl_text_primary"
                         android:textIsSelectable="true"
