@@ -31,7 +31,7 @@ In your app module's `build.gradle`:
 
 ```groovy
 dependencies {
-    implementation 'com.github.vikas-mourya-dev:android-network-logger:v1.3.0'
+    implementation 'com.github.vikas-mourya-dev:android-network-logger:v1.3.1'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'  // networklogger declares this compileOnly
 }
 ```
