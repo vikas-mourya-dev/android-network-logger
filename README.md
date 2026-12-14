@@ -225,3 +225,7 @@ LoggerConfig config = new LoggerConfig.Builder()
 - `networklogger/` — the library
 - `sample-app/` — a demo app hitting JSONPlaceholder with GET/POST/failing-call buttons, a live
   view of captured logs, and a switch for the debug bubble
+
+## License
+
+Released under the [MIT License](LICENSE).
