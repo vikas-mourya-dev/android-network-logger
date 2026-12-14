@@ -31,7 +31,7 @@ In your app module's `build.gradle`:
 
 ```groovy
 dependencies {
-    implementation 'com.github.vikas-mourya-dev:android-network-logger:v1.2.0'
+    implementation 'com.github.vikas-mourya-dev:android-network-logger:v1.3.0'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'  // networklogger declares this compileOnly
 }
 ```
@@ -85,6 +85,11 @@ own screen entirely and launch the built-in one:
 ```java
 startActivity(NetworkLogActivity.newIntent(context));
 ```
+
+In the built-in screen, open any log to see its headers and bodies. JSON bodies can be switched
+between Beautify and Minify, or opened with **Tree** in a collapsible viewer that can expand or
+collapse everything, search keys and/or values with previous/next matches, and copy any value,
+key or JSON path (`$.data[0].address.city`).
 
 That's the whole integration. The sample app in `sample-app/` demonstrates all of the above end
 to end (GET/POST/failing-call buttons, a log list, and the debug-bubble switch).
@@ -201,6 +206,10 @@ LoggerConfig config = new LoggerConfig.Builder()
 - Request bodies marked `isOneShot()` (streaming uploads, single-use sources) are never buffered
   for logging — doing so would read them twice and could corrupt or break the real upload. These
   show up as `[one-shot/streaming body skipped]` instead of their content.
+- Beautify/Minify only changes whitespace: numbers keep every digit, `/` is never rewritten as
+  `\/`, and key order is untouched, so copied bodies match what went over the wire. Bodies cut by
+  `setLogBodyMaxLength` are still formatted and shown in the tree up to the cut, with incomplete
+  values marked.
 - All database writes go through a dedicated single-thread executor — the interceptor never
   blocks the network thread on disk I/O.
 - Every internal operation (body parsing, DB writes) is wrapped in try/catch: a bug in this
